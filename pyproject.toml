@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clear"
+version = "0.1.0"
+description = "Continual learning framework for regression tasks (CLeaR)"
+authors = [
+]
+license = { text = "LICENSE" }
+readme = "README.md"
+requires-python = ">=3.8"
+
+dependencies = [
+  "torch>=1.13.0",
+  "numpy>=1.21",
+  "scikit-learn>=1.0"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.dev-dependencies]
+# Testing
+pytest = ">=8.0.0"
+pytest-cov = ">=6.0.0"
+
+# Linting
+flake8 = ">=7.0.0"
+pylint = ">=3.0.0"
+
+# Security
+safety = ">=3.0.0"
+
+# Formatting and additional tools
+black = ">=24.0.0"  # Code formatting
+
+# Type checking and code analysis
+bandit = ">=1.7.0"
+isort = ">=5.0.0"
+mypy = ">=1.0.0"
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | _build
+  | build
+  | dist
+)/
+'''
