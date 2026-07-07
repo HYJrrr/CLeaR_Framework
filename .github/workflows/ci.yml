@@ -88,5 +88,5 @@ jobs:
 
       - name: Run safety scan
         run: |
-          safety scan --target requirements-ci.txt
+          safety scan -r requirements-ci.txt
         continue-on-error: true
